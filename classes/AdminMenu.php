@@ -63,6 +63,7 @@ final class AdminMenu
             'manage_options',
             self::MENU_SLUG,
             [self::class, 'renderAdminPage'],
+            // WordPress 7.2+ maps this to core-admin/info. Use that name directly once our minimum is 7.2.
             'dashicons-info-outline',
             85
         );
@@ -85,7 +86,7 @@ final class AdminMenu
             (string) filemtime(Plugin::getPluginRootDir() . 'assets/admin.js')
         );
         add_filter('script_module_data_components-overview-flynt', static fn(array $data): array => [
-            'endpoint' => rest_url(RestApi::NAMESPACE . '/table'),
+            'endpoint' => rest_url(RestApi::REST_NAMESPACE . '/table'),
             'nonce' => wp_create_nonce('wp_rest'),
             'language' => apply_filters('wpml_current_language', null),
             'locale' => determine_locale(),
